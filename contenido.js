@@ -33,7 +33,7 @@ const PROYECTOS = [
   { 
     id: "theravennas",
     nombre: "The Ravennas",
-    descripcion: "Banda de rock?",
+    descripcion: "Somos una banda de rock sin más ataduras que nuestras propias limitaciones, destinada al éxito por no tener objetivos, que nace y muere en la contradicción, con un pequeño impass por la coherencia.",
     imagen: "img/TheRavennas/TheRavennas.png",
     links: [
       { nombre: "Instagram", url: "https://instagram.com/the.ravennas" },
@@ -106,12 +106,12 @@ const NOVEDADES = [
     proyecto: "maquinas",
     texto: "Ya salio el video difusión de Fantasmagoria, el primer EP de las Máquinas de Emoción Perpetua!",
     textoLink: "Ver el video!"
-  },
-  {
+  }
+  /*{
     fecha: "2027-01-08",
     titulo: "Festival en vivo en Jujuy!",
     texto: "El 9 y 10 de enero.",
     link: "https://instagram.com/vato.artistica.colectiva",
     textoLink: "Más info en Instagram"
-  }
+  }*/
 ];
