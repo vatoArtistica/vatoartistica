@@ -45,7 +45,7 @@ const PROYECTOS = [
     id: "maquinas",
     nombre: "Máquinas de Emoción Perpetua",
     descripcion: "Qué es este otro proyecto, en una frase.", 
-    imagen: "img/Maquinas/tapa.png"
+    imagen: "img/Maquinas/Tapa.png"
   }
 ];
 
@@ -72,21 +72,18 @@ const PROYECTOS = [
      parrafos: ["...", "..."]          (opcional, para leerlo dentro de la web)
    ---------------------------------------------------------- */
 const ITEMS = [
-  // ---- Proyecto uno ----
-  { proyecto: "theravennas", tipo: "video",  titulo: "Título del video", anio: 2025, youtube: "lpFNldZWI6Y" },
-  { proyecto: "theravennas", tipo: "musica", titulo: "Tema en Spotify", anio: 2025, spotify: "track/3Bq8ofXsAxoSppHT2c8Tjz" },
-  { proyecto: "theravennas", tipo: "musica", titulo: "Tema en YouTube", anio: 2024, youtube: "UxzvG8mewkc" },
-  { proyecto: "theravennas", tipo: "foto",   titulo: "Descripción de la foto", anio: 2025, archivo: "img/TheRavennas/img1.jpg" },
-  { proyecto: "theravennas", tipo: "texto",  titulo: "Título del texto", anio: 2024,
-    descripcion: "De qué trata este texto.", archivo: "textos/test.pdf" },
+  // ---- Ravennas ----
+  { proyecto: "theravennas", tipo: "video",  titulo: "Las máscaras modificadoras de la personalidad - INTRO", anio: 2026, youtube: "lpFNldZWI6Y" },
+  { proyecto: "theravennas", tipo: "musica", titulo: "Las máscaras modificadoras de la personalidad - INTRO", anio: 2026, spotify: "track/3Bq8ofXsAxoSppHT2c8Tjz" },
+  { proyecto: "theravennas", tipo: "musica", titulo: "Las máscaras modificadoras de la personalidad - INTRO", anio: 2026, youtube: "UxzvG8mewkc" },
+  { proyecto: "theravennas", tipo: "foto",   titulo: "Descripción de la foto", anio: 2026, archivo: "img/TheRavennas/img1.jpg" }
+  /*{ proyecto: "theravennas", tipo: "texto",  titulo: "Título del texto", anio: 2026,
+    descripcion: "De qué trata este texto.", archivo: "textos/test.pdf" },*/
 
-  // ---- Proyecto dos ----
-  { proyecto: "proyecto-dos", tipo: "video",  titulo: "Otro video", anio: 2023, youtube: "ID_DEL_VIDEO" },
-  { proyecto: "proyecto-dos", tipo: "musica", titulo: "Tema en Bandcamp", anio: 2023,
-    embed: "https://bandcamp.com/EmbeddedPlayer/album=000000/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/", alto: 120 },
-  { proyecto: "proyecto-dos", tipo: "foto",   titulo: "Foto del proyecto dos", anio: 2023, archivo: "img/foto-03.jpg" },
-  { proyecto: "proyecto-dos", tipo: "texto",  titulo: "Texto para leer acá", anio: 2023,
-    parrafos: ["Primer párrafo del texto.", "Segundo párrafo del texto."] }
+  // ---- Maquinas ----
+  { proyecto: "maquinas", tipo: "video",  titulo: "Yo quiero ser tu #", anio: 2026, youtube: "cDm0K4q2J6o" },
+  /*{ proyecto: "maquinas", tipo: "musica", titulo: "Fantasmagoria", anio: 2026, embed: "https://bandcamp.com/EmbeddedPlayer/album=000000/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/", alto: 120 },*/
+  { proyecto: "maquinas", tipo: "musica", titulo: "Fantasmagoria", anio: 2026, youtube: "4Ph4TIya2hY"}
 ];
 
 const NOVEDADES = [
