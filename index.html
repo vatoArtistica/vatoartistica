@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VaTó Artística Colectiva</title>
-<link rel="icon" type="image/png" href="img/favicon.jpg">
-<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600..900&display=swap" rel="stylesheet">
@@ -147,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 const TIPOS={video:"Videos",musica:"Música",foto:"Fotos",texto:"Textos",entrevista:"Entrevistas"};
 const ORDEN=Object.keys(TIPOS),app=document.getElementById("app");
 const SECCIONES=[
-  {id:"quienes-somos",nombre:"Quiénes somos",detalle:"Conocé la cooperativa artistica"},
+  {id:"quienes-somos",nombre:"Quiénes somos",detalle:"Conocé la colectiva"},
   {id:"proyectos",nombre:"Proyectos",detalle:"Explorá lo que hacemos"},
   {id:"videos",nombre:"Videos",detalle:"Audiovisual"},
   {id:"fotos",nombre:"Fotos",detalle:"Imágenes y registros"},
@@ -156,6 +156,16 @@ const SECCIONES=[
   {id:"entrevistas",nombre:"Entrevistas",detalle:"Charlas y notas de prensa"},
   {id:"sumate",nombre:"Sumate",detalle:"Participá de la colectiva"}
 ];
+const tieneParrafos=d=>!!(d&&d.parrafos&&d.parrafos.length);
+function tieneContenido(sec){
+  const tipo={videos:"video",fotos:"foto",musica:"musica",textos:"texto",entrevistas:"entrevista"}[sec.id];
+  if(tipo)return ITEMS.some(i=>i.tipo===tipo&&proyectoPorId(i.proyecto));
+  if(sec.id==="quienes-somos")return tieneParrafos(SITIO.quienesSomos);
+  if(sec.id==="sumate")return tieneParrafos(SITIO.sumate);
+  if(sec.id==="proyectos")return PROYECTOS.length>0;
+  return true;
+}
+const seccionesVisibles=()=>SECCIONES.filter(tieneContenido);
 function el(tag,attrs,...kids){
   const n=document.createElement(tag);
   for(const [k,v] of Object.entries(attrs||{})){if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(v!=null&&v!==false)n.setAttribute(k,v)}
@@ -287,7 +297,7 @@ function vistaInicio(){
    el("img",{class:"hero-image",src:image,alt:SITIO.altPortada||"Imagen de portada de "+SITIO.nombre})
   )),
   seccionNovedades(),
-  el("section",{class:"home-panel"},el("h2",{class:"section-title"},"Explorá"),el("div",{class:"panel-grid"},SECCIONES.map(s=>el("a",{class:"panel-link",href:"#"+s.id},el("strong",{},s.nombre),el("span",{},s.detalle))))),
+  el("section",{class:"home-panel"},el("h2",{class:"section-title"},"Explorá"),el("div",{class:"panel-grid"},seccionesVisibles().map(s=>el("a",{class:"panel-link",href:"#"+s.id},el("strong",{},s.nombre),el("span",{},s.detalle))))),
   seccionColaborar()
  );
 }
@@ -355,7 +365,7 @@ document.getElementById("foot-name").textContent="© "+new Date().getFullYear()+
 const mail=document.getElementById("foot-mail");mail.textContent=SITIO.email||"";mail.href=SITIO.email?"mailto:"+SITIO.email:"#";
 document.getElementById("foot-ig").href=SITIO.instagram||"#";
 const nav=document.getElementById("nav-links");
-SECCIONES.forEach(s=>nav.append(el("li",{},el("a",{href:"#"+s.id},s.nombre))));
+seccionesVisibles().forEach(s=>nav.append(el("li",{},el("a",{href:"#"+s.id},s.nombre))));
 const box=document.getElementById("lightbox"),boxImg=document.getElementById("lightbox-img");
 app.addEventListener("click",e=>{const b=e.target.closest(".gallery button");if(!b)return;boxImg.src=b.dataset.full;boxImg.alt=b.querySelector("img").alt;box.showModal()});
 box.addEventListener("click",e=>{if(e.target===box)box.close()});
