@@ -13,6 +13,7 @@ const SITIO = {
   instagram: "https://instagram.com/vato.artistica.colectiva",
   /*imagenFondo: "img/LogoVatoNegro.svg",*/
   velo: 50,
+  quienesSomos: "somos nosotros",
   colaborar: {
     titulo: "Colaborá con el proyecto",
     texto: "Si querés acompañar lo que hacemos, podés aportar de estas formas.",
