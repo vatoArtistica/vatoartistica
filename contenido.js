@@ -84,7 +84,8 @@ const ITEMS = [
   // ---- Maquinas ----
   { proyecto: "maquinas", tipo: "video",  titulo: "Yo quiero ser tu #", anio: 2026, youtube: "cDm0K4q2J6o" },
   /*{ proyecto: "maquinas", tipo: "musica", titulo: "Fantasmagoria", anio: 2026, embed: "https://bandcamp.com/EmbeddedPlayer/album=000000/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/", alto: 120 },*/
-  { proyecto: "maquinas", tipo: "musica", titulo: "Fantasmagoria", anio: 2026, youtube: "4Ph4TIya2hY"}
+  { proyecto: "maquinas", tipo: "musica", titulo: "Fantasmagoria", anio: 2026, youtube: "4Ph4TIya2hY"},
+  { proyecto: "maquinas", tipo: "musica", titulo: "Yo quiero ser tu #", anio: 2026, youtube: "ISLbDQlvfQQ"}
 ];
 
 const NOVEDADES = [
@@ -94,15 +95,17 @@ const NOVEDADES = [
     texto: "Ya podés ver el clip de nuestro último tema.",
     imagen: "img/Novedades/ravennas_mascaras.png",
     proyecto: "theravennas",
-    textoLink: "Ver el proyecto"
+    texto: "Ya salió el primer corte difusión del EP 'Las máscaras modificadoras de la personalidad' de los Ravennas!. Disponible en todas las plataformas!",
+    textoLink: "Ver el video!"
   },
   {
     fecha: "2026-11-02",
     titulo: "Nuevo video de Maquinas de Emoción Perpetua",
     texto: "Ya podés ver el clip de nuestro último tema.",
-    imagen: "img/Novedades/ravennas_mascaras.png",
+    imagen: "img/Maquinas/Tapa.png",
     proyecto: "maquinas",
-    textoLink: "Ver el proyecto"
+    texto: "Ya salio el video difusión de Fantasmagoria, el primer EP de las Máquinas de Emoción Perpetua!",
+    textoLink: "Ver el video!"
   },
   {
     fecha: "2026-12-02",
