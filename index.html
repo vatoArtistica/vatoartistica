@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VaTó Artística Colectiva</title>
-<link rel="icon" type="image/jpg" href="img/favicon.jpg">
+<link rel="icon" type="image/jpeg" href="img/favicon.jpg">
 <link rel="apple-touch-icon" href="img/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,9 @@ body.con-fondo .hero p{color:var(--ink)}
 .site-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .site-nav .wrap{display:flex;align-items:center;gap:1.5rem;padding-block:.8rem}
 .site-nav .brand{font:900 1.1rem var(--font-display);text-decoration:none;white-space:nowrap}
-.site-nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;font:600 .92rem var(--font-display);overflow-x:auto;white-space:nowrap}
+.site-nav .brand .corto{display:none}
+@media(max-width:700px){.site-nav .wrap{gap:1rem}.site-nav .brand .largo{display:none}.site-nav .brand .corto{display:inline}}
+.site-nav ul{min-width:0;display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;font:600 .92rem var(--font-display);overflow-x:auto;white-space:nowrap}
 .site-nav ul a{text-decoration:none;padding-block:.2rem;border-bottom:2px solid transparent}
 .site-nav ul a[aria-current=page]{border-color:var(--accent)}
 .hero{padding-block:clamp(3rem,9vw,7rem) clamp(2.5rem,6vw,4rem)}
@@ -360,7 +362,7 @@ function ruta(){
  document.querySelectorAll("#nav-links a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h));
  window.scrollTo(0,0);
 }
-document.getElementById("brand").textContent=SITIO.nombre;
+const marca=document.getElementById("brand");marca.setAttribute("aria-label",SITIO.nombre);marca.append(el("span",{class:"largo"},SITIO.nombre),el("span",{class:"corto"},SITIO.nombreCorto||SITIO.nombre.split(" ")[0]));
 document.getElementById("foot-name").textContent="© "+new Date().getFullYear()+" "+SITIO.nombre;
 const mail=document.getElementById("foot-mail");mail.textContent=SITIO.email||"";mail.href=SITIO.email?"mailto:"+SITIO.email:"#";
 document.getElementById("foot-ig").href=SITIO.instagram||"#";
