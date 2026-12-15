@@ -108,10 +108,10 @@ const NOVEDADES = [
     textoLink: "Ver el video!"
   },
   {
-    fecha: "2026-12-02",
-    titulo: "Fecha en vivo",
-    texto: "Tocamos el sábado 28 en el centro cultural.",
-    link: "https://instagram.com/p/XXXX",
+    fecha: "2027-01-08",
+    titulo: "Festival en vivo en Jujuy!",
+    texto: "El 9 y 10 de enero.",
+    link: "https://instagram.com/vato.artistica.colectiva",
     textoLink: "Más info en Instagram"
   }
 ];

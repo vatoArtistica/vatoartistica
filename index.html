@@ -9,15 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600..900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#E9EBEE; --surface:#DADDE2; --ink:#14161A; --muted:#5B616B;
-  --accent:#2F4BFF; --line:#B9BEC6;
+  --bg:#000000; --surface:#141414; --ink:#F2F2F2; --muted:#A3A3A3;
+  --accent:#8EA0FF; --line:#333333;
   --font-display:"Archivo",system-ui,sans-serif;
   --font-text:"Archivo",system-ui,sans-serif;
   --peso-texto:600; --peso-titulo:900;
   --gap:clamp(1rem,3vw,2rem); --page:min(1100px,100% - 2 * var(--gap));
-  color-scheme:light;
+  color-scheme:dark;
 }
-@media(prefers-color-scheme:dark){:root{--bg:#111317;--surface:#1D2026;--ink:#ECEEF1;--muted:#9AA1AC;--accent:#7F92FF;--line:#343842;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--peso-texto) 1.125rem/1.6 var(--font-text)}
@@ -41,7 +40,7 @@ body.con-fondo .hero p{color:var(--ink)}
 .hero-layout{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
 .hero h1{font-size:clamp(3rem,9vw,7.5rem);font-weight:var(--peso-titulo);letter-spacing:-.03em}
 .hero p{max-width:42ch;margin:1.5rem 0 0;font-size:1.3rem;color:var(--muted)}
-.hero-image{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface);border-radius:1rem}
+.hero-image{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--bg);border-radius:1rem}
 @media(min-width:760px){.hero-layout{grid-template-columns:1.1fr .9fr}.hero-image{aspect-ratio:4/5;max-height:570px}}
 .section-title{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1.5rem;letter-spacing:-.02em}
 .novedades{padding-block:1rem 3rem}
@@ -62,6 +61,14 @@ body.con-fondo .hero p{color:var(--ink)}
 .colabora :focus-visible{outline-color:var(--bg)}
 .alias{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.4rem;font-size:1.1rem}
 .alias code{font:800 1.1rem var(--font-display);padding:.4rem .8rem;border:2px dashed var(--bg);border-radius:.5rem}
+.coment{margin-top:.6rem}
+.coment-btn{font:800 .9rem var(--font-display);padding:.3rem .8rem;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+.coment-btn:hover,.coment-btn[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+.coment-cont{margin-top:.8rem}
+.medio{font:800 .9rem var(--font-display);color:var(--accent);margin:.6rem 0 0}
+.card.sin-player{padding:1.2rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface)}
+.card.sin-player .medio{margin-top:0}
+.card .enlace{display:inline-block;margin-top:.6rem;font:800 .95rem var(--font-display)}
 .home-panel{padding-block:1rem 4rem}
 .panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem}
 .panel-link{min-height:145px;padding:1.4rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:transform .2s,border-color .2s}
@@ -135,7 +142,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada"><form method="dialog"><img id="lightbox-img" src="" alt=""><button>Cerrar</button></form></dialog>
 <script src="contenido.js"></script>
 <script>
-const TIPOS={video:"Videos",musica:"Música",foto:"Fotos",texto:"Textos"};
+const TIPOS={video:"Videos",musica:"Música",foto:"Fotos",texto:"Textos",entrevista:"Entrevistas"};
 const ORDEN=Object.keys(TIPOS),app=document.getElementById("app");
 const SECCIONES=[
   {id:"quienes-somos",nombre:"Quiénes somos",detalle:"Conocé la colectiva"},
@@ -144,6 +151,7 @@ const SECCIONES=[
   {id:"fotos",nombre:"Fotos",detalle:"Imágenes y registros"},
   {id:"musica",nombre:"Música",detalle:"Canciones y sonidos"},
   {id:"textos",nombre:"Textos",detalle:"Lecturas y escritos"},
+  {id:"entrevistas",nombre:"Entrevistas",detalle:"Charlas y notas de prensa"},
   {id:"sumate",nombre:"Sumate",detalle:"Participá de la colectiva"}
 ];
 function el(tag,attrs,...kids){
@@ -154,7 +162,7 @@ function el(tag,attrs,...kids){
 }
 const proyectoPorId=id=>PROYECTOS.find(p=>p.id===id);
 const itemsDe=id=>ITEMS.filter(i=>!id||i.proyecto===id).sort((a,b)=>(b.anio||0)-(a.anio||0));
-function resumen(items){return ORDEN.map(t=>{const n=items.filter(i=>i.tipo===t).length;return n?n+" "+(n===1?({video:"video",musica:"tema",foto:"foto",texto:"texto"}[t]):({video:"videos",musica:"temas",foto:"fotos",texto:"textos"}[t])):null}).filter(Boolean).join(", ")}
+function resumen(items){return ORDEN.map(t=>{const n=items.filter(i=>i.tipo===t).length;return n?n+" "+(n===1?({video:"video",musica:"tema",foto:"foto",texto:"texto",entrevista:"entrevista"}[t]):({video:"videos",musica:"temas",foto:"fotos",texto:"textos",entrevista:"entrevistas"}[t])):null}).filter(Boolean).join(", ")}
 function caption(item){const c=el("p",{class:"caption"},el("strong",{},item.titulo||""));if(item.anio)c.append(", "+item.anio);return c}
 function youtube(id,titulo){
  const b=el("button",{class:"yt",type:"button","aria-label":"Reproducir: "+titulo},el("span",{class:"play"}));
@@ -171,8 +179,43 @@ function reproductor(item){
  if(item.embed&&item.embed.startsWith("https://"))return el("div",{class:"embed fixed",style:"height:"+(Number(item.alto)||152)+"px"},el("iframe",{src:item.embed,title:item.titulo,loading:"lazy",allow:"encrypted-media"}));
  return el("p",{class:"empty"},"Falta un reproductor para: "+item.titulo);
 }
+let comentAbierto=null;
+function slug(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function termDe(i){return i.id||[i.tipo,i.proyecto,slug(i.titulo)].join("-")}
+function termNovedad(n){return n.id||["novedad",n.fecha||"",slug(n.titulo)].filter(Boolean).join("-")}
+function comentarios(term){
+ const C=typeof COMENTARIOS==="undefined"?null:COMENTARIOS;
+ if(!C||!C.repo||!C.repoId||!C.categoria||!C.categoriaId)return null;
+ const cont=el("div",{class:"coment-cont"});
+ const btn=el("button",{type:"button",class:"coment-btn","aria-expanded":"false"},"Comentarios");
+ const cerrar=()=>{cont.replaceChildren();btn.setAttribute("aria-expanded","false")};
+ btn.addEventListener("click",()=>{
+  if(btn.getAttribute("aria-expanded")==="true"){cerrar();comentAbierto=null;return}
+  if(comentAbierto)comentAbierto();
+  comentAbierto=cerrar;
+  btn.setAttribute("aria-expanded","true");
+  const sc=document.createElement("script");
+  sc.src="https://giscus.app/client.js";
+  const d={repo:C.repo,"repo-id":C.repoId,category:C.categoria,"category-id":C.categoriaId,mapping:"specific",term:term,strict:"0","reactions-enabled":"1","emit-metadata":"0","input-position":"top",theme:"dark",lang:"es",loading:"lazy"};
+  for(const k in d)sc.setAttribute("data-"+k,d[k]);
+  sc.crossOrigin="anonymous";sc.async=true;
+  cont.append(sc);
+ });
+ return el("div",{class:"coment"},btn,cont);
+}
 function tarjeta(item){
- if(item.tipo==="video"||item.tipo==="musica")return el("figure",{class:"card"},reproductor(item),caption(item));
+ if(item.tipo==="video"||item.tipo==="musica")return el("figure",{class:"card"},reproductor(item),caption(item),comentarios(termDe(item)));
+ if(item.tipo==="entrevista"){
+  const reproducible=item.youtube||item.spotify||item.embed;
+  const externo=typeof item.link==="string"&&/^https?:\/\//.test(item.link);
+  return el("figure",{class:"card"+(reproducible?"":" sin-player")},
+   reproducible?reproductor(item):null,
+   item.medio?el("p",{class:"medio"},item.medio):null,
+   caption(item),
+   item.descripcion?el("p",{class:"caption"},item.descripcion):null,
+   externo?el("a",{class:"enlace",href:item.link,target:"_blank",rel:"noopener noreferrer"},item.textoLink||"Leer entrevista"):null,
+   comentarios(termDe(item)));
+ }
  if(item.tipo==="foto"){
   const img=el("img",{src:item.archivo,alt:item.titulo||"",loading:"lazy"});
   return el("figure",{class:"card"},el("button",{type:"button","data-full":item.archivo,"aria-label":"Ampliar: "+(item.titulo||"foto")},img),caption(item));
@@ -182,6 +225,7 @@ function tarjeta(item){
  if(meta)li.append(el("p",{},meta));
  if(item.parrafos)li.append(el("details",{},el("summary",{},"Leer texto"),el("div",{class:"reading"},item.parrafos.map(t=>el("p",{},t)))));
  if(item.archivo)li.append(el("a",{href:item.archivo,download:""},"Descargar"));
+ const cm=comentarios(termDe(item));if(cm)li.append(cm);
  return li;
 }
 function nombreDeLink(url){try{const h=new URL(url).hostname.replace(/^(www|open|m)\./,"").split(".")[0];return h.charAt(0).toUpperCase()+h.slice(1)}catch(e){return url}}
@@ -207,7 +251,7 @@ function seccionNovedades(){
      n.fecha?el("time",{datetime:n.fecha},fechaLarga(n.fecha)):null,
      el("h3",{},n.titulo||""),
      n.texto?el("p",{},n.texto):null,
-     href?el("a",externo?{href,target:"_blank",rel:"noopener noreferrer"}:{href},n.textoLink||"Ver más"):null));
+     href?el("a",externo?{href,target:"_blank",rel:"noopener noreferrer"}:{href},n.textoLink||"Ver más"):null,comentarios(termNovedad(n))));
   })));
 }
 function seccionColaborar(){
@@ -291,13 +335,14 @@ function vistaTextoInstitucional(tipo){
  app.replaceChildren(pageHead(titulo,data&&data.bajada),body);
 }
 function ruta(){
+ comentAbierto=null;
  const raw=decodeURIComponent(location.hash.slice(1))||"inicio",h=raw.split("?")[0];
  filtro="todos";document.body.classList.remove("con-fondo");
  const p=proyectoPorId(h);
  if(h==="inicio")vistaInicio();
  else if(h==="proyectos")vistaProyectos();
  else if(p){vistaProyecto(p);const q=new URLSearchParams(raw.split("?")[1]||"");if(q.has("tipo")){filtro=q.get("tipo");const b=app.querySelector('[data-t="'+filtro+'"]');if(b)b.click()}}
- else if(["videos","fotos","musica","textos"].includes(h))vistaIndiceTipo(({videos:"video",fotos:"foto",musica:"musica",textos:"texto"})[h]);
+ else if(["videos","fotos","musica","textos","entrevistas"].includes(h))vistaIndiceTipo(({videos:"video",fotos:"foto",musica:"musica",textos:"texto",entrevistas:"entrevista"})[h]);
  else if(h==="quienes-somos"||h==="sumate")vistaTextoInstitucional(h);
  else vistaInicio();
  document.querySelectorAll("#nav-links a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h));
