@@ -19,7 +19,7 @@ const SITIO = {
     alias: "vato.colectiva",
     etiquetaAlias: "Alias Mercado Pago",
     links: [
-      { nombre: "Invitanos un cafecito", url: "https://cafecito.app/tuusuario" },
+      /*{ nombre: "Invitanos un cafecito", url: "https://cafecito.app/tuusuario" },*/
       { nombre: "Aportá por Mercado Pago", url: "https://mpago.la/XXXXX" }
     ]
   }
