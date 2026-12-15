@@ -14,11 +14,12 @@ const SITIO = {
   /*imagenFondo: "img/LogoVatoNegro.svg",*/
   velo: 50,
   quienesSomos: {
-    bajada: "Una frase corta de presentación.",
+    bajada: "Somos un grupo de artistas amigos que apostamos en el arte colaborativo para sacar lo mejor de cada uno.",
     parrafos: [
-      "Primer párrafo: cómo nació VaTó y qué la mueve.",
-      "Segundo párrafo: quiénes la integran y qué proyectos tiene.",
-      "Tercer párrafo: lo que quieras agregar."
+      "Primer párrafo: VaTó nació de la reunión de 4 amigos músicos que veniamos compartiendo escenarios, música y arte en general hace mucho tiempo...",
+      "Segundo párrafo: Hasta que nos dimos cuenta que en conjunto todo es más fácil.",
+      "Tercer párrafo: y hoy, a solo un año de haber empezado, ya sumamos muchos más artistas.",
+      "Cuarto párrafo: Tenemos en el equipo varios músicos (bateros, bajistas, guitarristas, tecladistas, cantantes, etc.), productores musicales, técnicos en grabación, directores de cine, camarógrafos, diseñadores gráficos, fotógrafos, actores, pintores, escritores y seguimos sumando artistas para sacar lo mejor de cada proyecto!."
     ]
   }, 
   colaborar: {
