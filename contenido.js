@@ -33,7 +33,7 @@ const PROYECTOS = [
   { 
     id: "theravennas",
     nombre: "The Ravennas",
-    descripcion: "Banda de rock",
+    descripcion: "Banda de rock?",
     imagen: "img/TheRavennas/TheRavennas.png",
     links: [
       { nombre: "Instagram", url: "https://instagram.com/the.ravennas" },
