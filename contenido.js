@@ -44,7 +44,8 @@ const PROYECTOS = [
   { 
     id: "maquinas",
     nombre: "Máquinas de Emoción Perpetua",
-    descripcion: "Qué es este otro proyecto, en una frase." 
+    descripcion: "Qué es este otro proyecto, en una frase.", 
+    imagen: "img/Maquinas/tapa.png"
   }
 ];
 
