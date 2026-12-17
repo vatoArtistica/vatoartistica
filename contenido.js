@@ -82,7 +82,7 @@ const PROYECTOS = [
 const ITEMS = [
   // ---- Ravennas ----
   { proyecto: "theravennas", tipo: "video",  titulo: "Las máscaras modificadoras de la personalidad - INTRO", anio: 2026, youtube: "lpFNldZWI6Y" },
-  { proyecto: "theravennas", tipo: "musica", titulo: "Las máscaras modificadoras de la personalidad - INTRO", anio: 2026, spotify: "track/3Bq8ofXsAxoSppHT2c8Tjz" },
+  /*{ proyecto: "theravennas", tipo: "musica", titulo: "Las máscaras modificadoras de la personalidad - INTRO", anio: 2026, spotify: "track/3Bq8ofXsAxoSppHT2c8Tjz" },*/
   { proyecto: "theravennas", tipo: "musica", titulo: "Las máscaras modificadoras de la personalidad - INTRO", anio: 2026, youtube: "UxzvG8mewkc" },
   { proyecto: "theravennas", tipo: "musica", titulo: "Las máscaras modificadoras de la personalidad - OUTRO", anio: 2026, youtube: "Njyr_oCqv48" },
   { proyecto: "theravennas", tipo: "foto",   titulo: "Descripción de la foto", anio: 2026, archivo: "img/TheRavennas/img1.jpg" },
