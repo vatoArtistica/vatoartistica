@@ -21,17 +21,16 @@ const SITIO = {
       "y hoy, a solo un año de haber empezado, ya sumamos muchos más artistas.",
       "Tenemos en el equipo varios músicos (bateros, bajistas, guitarristas, tecladistas, cantantes, etc.), productores musicales, técnicos en grabación, directores de cine, camarógrafos, diseñadores gráficos, fotógrafos, actores, pintores, escritores y seguimos sumando artistas para sacar lo mejor de cada proyecto!."
     ]
-  }, 
-  colaborar: {
+  } 
+  /*colaborar: {
     titulo: "Colaborá con el proyecto",
     texto: "Si querés acompañar lo que hacemos, podés aportar de estas formas.",
     alias: "vato.colectiva",
     etiquetaAlias: "Alias Mercado Pago",
     links: [
-      /*{ nombre: "Invitanos un cafecito", url: "https://cafecito.app/tuusuario" },*/
       { nombre: "Aportá por Mercado Pago", url: "https://mpago.la/XXXXX" }
     ]
-  }
+  }*/
 };
 
 /* ----------------------------------------------------------
