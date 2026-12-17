@@ -264,7 +264,7 @@ function seccionNovedades(){
     el("div",{class:"novedad-body"},
      n.fecha?el("time",{datetime:n.fecha},fechaLarga(n.fecha)):null,
      el("h3",{},n.titulo||""),
-     n.texto?el("p",{},n.texto):null,
+     (n.parrafos||(n.texto?[n.texto]:[])).map(t=>el("p",{},t)),
      href?el("a",externo?{href,target:"_blank",rel:"noopener noreferrer"}:{href},n.textoLink||"Ver más"):null,comentarios(termNovedad(n))));
   })));
 }

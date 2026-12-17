@@ -100,7 +100,6 @@ const NOVEDADES = [
   {
     fecha: "2026-10-13",
     titulo: "Nuevo video de The Ravennas",
-    texto: "Ya podés ver el clip de nuestro último tema.",
     imagen: "img/Novedades/ravennas_mascaras.png",
     proyecto: "theravennas",
     texto: "Ya salió el primer corte difusión del EP 'Las máscaras modificadoras de la personalidad' de los Ravennas!. Disponible en todas las plataformas!",
@@ -109,17 +108,24 @@ const NOVEDADES = [
   {
     fecha: "2026-11-02",
     titulo: "Nuevo video de Maquinas de Emoción Perpetua",
-    texto: "Ya podés ver el clip de nuestro último tema.",
     imagen: "img/Maquinas/Tapa.png",
     proyecto: "maquinas",
     texto: "Ya salio el video difusión de Fantasmagoria, el primer EP de las Máquinas de Emoción Perpetua!",
     textoLink: "Ver el video!"
-  }
-  /*{
-    fecha: "2027-01-08",
-    titulo: "Festival en vivo en Jujuy!",
-    texto: "El 9 y 10 de enero.",
+  },
+  {
+    fecha: "2026-12-17",
+    titulo: "Festival 'Celebración del instante III' 9 y 10 de enero en Jujuy",
+    parrafos: [
+        "Tenemos el agrado de anunciar el Festival 'Celebración del instante III' que tendrá lugar el 9 y 10 de enero en el Paraíso Club () en nuestra querida S.S. de Jujuy.",
+        "Con 12 bandas confirmadas, ferias gráficas, proyecciones de video y mucho más!!!",
+        "9 de enero:",
+        "Tid Kicio, Chantin y los yerkis, Cebu del Huaico, Héroes de Nadie & Marti Chumacero",
+        "10 de enero:",
+        "Algún Lugar Felíz (A.L.F.), Miscelánea, Las Reynas del Vapor, Chica Nexia, Los Nasos & Polvo de Estrellas"
+    ],
+    imagen: "img/Novedades/celInstante3.jpeg",
     link: "https://instagram.com/vato.artistica.colectiva",
     textoLink: "Más info en Instagram"
-  }*/
+  }
 ];
