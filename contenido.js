@@ -52,8 +52,14 @@ const PROYECTOS = [
   { 
     id: "maquinas",
     nombre: "Máquinas de Emoción Perpetua",
-    descripcion: "Qué es este otro proyecto, en una frase.", 
+    descripcion: "Máquinas de Emoción Perpetua es un proyecto que nace de una pregunta básica: ¿Se puede hacer arte desde una oficina? Pretenden responderlo con canciones que nacen a partir de la obsesión por una realidad nueva y digital, hechas con guitarras desafinadas, baterías a destiempo y melodías imperfectas. '¿Puede un oficinista hacer arte? Creemos que si, pero podemos estar equivocados' nos responden a través de un educado correo electrónico", 
     imagen: "img/Maquinas/Tapa.png"
+  },
+  { 
+    id: "onnichan",
+    nombre: "Onnichan",
+    descripcion: "Onnichan: desde jujuy", 
+    imagen: "img/onnichan/logo.jpg"
   }
 ];
 
