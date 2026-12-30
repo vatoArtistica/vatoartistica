@@ -99,7 +99,10 @@ const ITEMS = [
   { proyecto: "maquinas", tipo: "video",  titulo: "Yo quiero ser tu #", anio: 2026, youtube: "cDm0K4q2J6o" },
   /*{ proyecto: "maquinas", tipo: "musica", titulo: "Fantasmagoria", anio: 2026, embed: "https://bandcamp.com/EmbeddedPlayer/album=000000/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/", alto: 120 },*/
   { proyecto: "maquinas", tipo: "musica", titulo: "Fantasmagoria", anio: 2026, youtube: "4Ph4TIya2hY"},
-  { proyecto: "maquinas", tipo: "musica", titulo: "Yo quiero ser tu #", anio: 2026, youtube: "ISLbDQlvfQQ"}
+  { proyecto: "maquinas", tipo: "musica", titulo: "Yo quiero ser tu #", anio: 2026, youtube: "ISLbDQlvfQQ"},
+  
+  // ---- Onnichan ----
+  { proyecto: "onnichan", tipo: "musica",  titulo: "Sus garras", anio: 2026, youtube: "GYxqquASEio" }
 ];
 
 const NOVEDADES = [
